@@ -4,7 +4,7 @@ import * as accessibility from './accessibility.js';
 try {
     // console.log(result);
     if (!result) {
-        throw error;
+        throw new Error();
     }
 } catch {
     console.error('Could not fetch module');

@@ -4,14 +4,14 @@
 const container = document.querySelector('main > .container');
 const product = container.querySelector('header h2');
 const productCompany = container.querySelector('header p');
-const productDescription = container.querySelector('& > p');
+const productDescription = container.querySelector(':scope > p');
 const productCurrentCost = container.querySelector('.cost .current .value');
-const productDiscount = container.querySelector('.cost .discount .value');
+const productSale = container.querySelector('.cost .sale .value');
 const productOriginalCost = container.querySelector('.cost .original .value');
 const galleryImageList = document.getElementById('gallery-images');
 const lightboxImageList = document.getElementById('lightbox-images');
 
-const list = [container, product, productCompany, productDescription, productCurrentCost, productDiscount, productOriginalCost, galleryImageList, lightboxImageList];
+const list = [container, product, productCompany, productDescription, productCurrentCost, productSale, productOriginalCost, galleryImageList, lightboxImageList];
 
 const folderName = 'product1';
 
@@ -23,9 +23,9 @@ const result = fetch(`./data/${folderName}/data.json`).then(response => response
     product.textContent = data['product'];
     productCompany.textContent = data['company'];
     productDescription.textContent = data['description'];
-    productDiscount.textContent = data['discountPercentage'] + '%';
+    productSale.textContent = data['salePercentage'] + '%';
     productOriginalCost.textContent = data['originalCost'];
-    productCurrentCost.textContent = calculateCost(data['originalCost'], parseFloat(data['discountPercentage']));
+    productCurrentCost.textContent = calculateCost(data['originalCost'], parseFloat(data['salePercentage']));
 
     const images = data['images'];
     // console.log(images);
@@ -41,10 +41,10 @@ const result = fetch(`./data/${folderName}/data.json`).then(response => response
 }).catch(error => console.error('Error loading JSON:', error));
 
 
-function calculateCost(original, discount) {
+function calculateCost(original, sale) {
     const cost = parseFloat(original.substring(1));
-    // console.log(cost, discount);
-    return original[0] + (cost * discount / 100.00).toFixed(2);
+    // console.log(cost, sale);
+    return original[0] + (cost * sale / 100.00).toFixed(2);
 }
 
 /* 

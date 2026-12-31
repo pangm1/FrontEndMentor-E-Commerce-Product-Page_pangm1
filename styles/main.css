@@ -169,7 +169,6 @@ dialog#cart {
     visibility: hidden;
     max-inline-size: 25rem;
     block-size: 18rem;
-    margin-inline: 1rem;
     margin-inline: 0.5rem;
     margin-block-start: 1rem;
     flex-direction: column;
@@ -325,7 +324,7 @@ main {
             font-weight: var(--kumbh-bold);
         }
 
-        .discount {
+        .sale {
             flex-grow: 1;
             max-inline-size: 15rem;
 
