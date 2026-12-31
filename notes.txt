@@ -36,7 +36,12 @@
 - styling dialog open close transitions
 - have counter work while hiding elements from tabbing order (use 'visibility: hidden' instead of display: none;);
 - managing CSS specificity
+- getting rid of dialog accessibility semantics on media query (impossible)
+- how to make grouped controls understandable to screenreader users
+- making programmatic updates announce to screenreaders, use live regions (Ex. programmatically changing input value does not inherently announce the new value to screenreaders), announcing live regions that have a set value (change, then put the value back)
+- pay attention to computed style changes with animations and transitions
 
 *** TODO ***
 - fix layout issues
 - test with screenreader, keyboard-only, mouse-only, both
+- fix accessibility tree

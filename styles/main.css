@@ -899,7 +899,7 @@ footer {
             transition:
                 transform 0.125s ease-out,
                 opacity 0.125s ease-out,
-                display 0.125s ease allow-discrete,
+                /* display 0.125s ease allow-discrete, */
                 overlay 0.125s ease allow-discrete;
 
             & {
@@ -1111,7 +1111,7 @@ form {
     &::after {
         transition: transform 0.25s cubic-bezier(.56,.04,.7,1.52);
         transform: scale(0);
-        content: "+";
+        content: "+" / "";
         display: flex;
         position: fixed;
         position-area: start end;

@@ -1,4 +1,5 @@
 import result from './change-product.js';
+import * as accessibility from './accessibility.js';
 
 try {
     // console.log(result);
@@ -136,6 +137,9 @@ productForm.addEventListener('submit', (event) => {
     try {
         if (quantity.valueAsNumber < 1) {
             throw new Error();
+        }
+        else {
+            productForm.dispatchEvent(new Event('success', { bubbles: true }));
         }
 
         const newItem = createCartItem(productTitle, productCost, quantity.valueAsNumber, productThumbnail.src);

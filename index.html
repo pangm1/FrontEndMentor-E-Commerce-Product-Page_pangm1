@@ -193,12 +193,14 @@
       </p>
       <div class="cost">
         <p class="current">
+          <span class="visually-hidden">Current Price:</span> 
           <span class="value">$125.00</span>
         </p>
         <p class="discount">
-          <span class="value">50%</span>
+          <span class="visually-hidden">Discount:</span> <span class="value">50%</span>
         </p>
         <p class="original">
+          <span class="visually-hidden">Original Price:</span> 
           <span class="value">$250.00</span>
         </p>
       </div>
@@ -208,20 +210,23 @@
           Quantity
         </label>
         <div class="container">
-          <button aria-controls="quantity" class="svg-button  minus-icon">
+          <button type="button" aria-label="Increase Quantity" class="svg-button  minus-icon">
             -
           </button>
-          <button aria-controls="quantity" class="svg-button plus-icon">
+          <button type="button" aria-label="Decrease Quantity" class="svg-button plus-icon">
             +
           </button>
           
-          <input type="number" id="quantity" class="plus-icon minus-icon" value="0" min="0" aria-live="aggressive">
+          <input type="number" id="quantity" class="plus-icon minus-icon" value="0" min="0">
+          <span id="live-quantity" class="visually-hidden" aria-live="polite" aria-label="Quantity"></span>
         </div>
         
 
         <button type="submit" class="icon-text-button cart-icon">
           Add to cart
         </button>
+        
+        <span id="live-form-status" class="visually-hidden" aria-live="polite"></span>
       </form>
     </div>
   </main>
